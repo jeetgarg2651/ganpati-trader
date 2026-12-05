@@ -7,27 +7,25 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-
 import { products } from "@/data/products";
 
-interface EnquiryFormProps {
+interface Props {
   initialProduct?: string;
   initialType?: string;
 }
 
+const inputClass =
+  "mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20";
+
 export default function EnquiryForm({
   initialProduct = "",
   initialType = "domestic",
-}: EnquiryFormProps) {
+}: Props) {
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isError, setIsError] = useState(false);
 
-  const inputClass =
-    "mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20";
-
-  const labelClass =
-    "text-sm font-semibold text-primary";
+  // Backend API Integration
 
   async function handleSubmit(
     event: FormEvent<HTMLFormElement>
@@ -45,16 +43,16 @@ export default function EnquiryForm({
 
     const data = {
       type: String(formData.get("type") || "domestic"),
-      name: String(formData.get("name") || ""),
-      company: String(formData.get("company") || ""),
-      phone: String(formData.get("phone") || ""),
-      email: String(formData.get("email") || ""),
+      name: String(formData.get("name") || "").trim(),
+      company: String(formData.get("company") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
       product: String(formData.get("product") || ""),
       quantity: Number(formData.get("quantity")),
-      location: String(formData.get("location") || ""),
+      location: String(formData.get("location") || "").trim(),
       requirements: String(
         formData.get("requirements") || ""
-      ),
+      ).trim(),
     };
 
     try {
@@ -76,7 +74,7 @@ export default function EnquiryForm({
         throw new Error(
           fieldErrors ||
             result.message ||
-            "Enquiry submission failed."
+            "Unable to submit enquiry."
         );
       }
 
@@ -101,198 +99,170 @@ export default function EnquiryForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6"
+      className="rounded-2xl border border-border bg-white p-6 shadow-lg sm:p-10"
     >
-      {/* Enquiry Type */}
+      <h3 className="font-heading text-3xl font-bold text-primary">
+        Request a Quote
+      </h3>
 
-      <div>
-        <label htmlFor="type" className={labelClass}>
-          Enquiry Type *
-        </label>
+      <p className="mt-3 text-sm text-muted">
+        Tell us about your commodity requirements.
+      </p>
 
-        <select
-          id="type"
-          name="type"
-          defaultValue={
-            initialType === "international"
-              ? "international"
-              : "domestic"
-          }
-          className={inputClass}
-          required
-        >
-          <option value="domestic">
-            Domestic Business Enquiry
-          </option>
+      <div className="mt-8 grid gap-6 sm:grid-cols-2">
 
-          <option value="international">
-            International Business Enquiry
-          </option>
-        </select>
-      </div>
+        {/* Business Enquiry Type */}
 
-      {/* Name and Company */}
-
-      <div className="grid gap-6 md:grid-cols-2">
-        <div>
-          <label htmlFor="name" className={labelClass}>
-            Full Name *
-          </label>
-
-          <input
-            id="name"
-            type="text"
-            name="name"
-            placeholder="Enter your full name"
-            className={inputClass}
-            minLength={2}
-            maxLength={100}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="company" className={labelClass}>
-            Company Name *
-          </label>
-
-          <input
-            id="company"
-            type="text"
-            name="company"
-            placeholder="Enter company name"
-            className={inputClass}
-            minLength={2}
-            maxLength={150}
-            required
-          />
-        </div>
-      </div>
-
-      {/* Phone and Email */}
-
-      <div className="grid gap-6 md:grid-cols-2">
-        <div>
-          <label htmlFor="phone" className={labelClass}>
-            Mobile Number *
-          </label>
-
-          <input
-            id="phone"
-            type="tel"
-            name="phone"
-            placeholder="Enter mobile number"
-            className={inputClass}
-            maxLength={20}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="email" className={labelClass}>
-            Email Address
-          </label>
-
-          <input
-            id="email"
-            type="email"
-            name="email"
-            placeholder="Enter business email"
-            className={inputClass}
-            maxLength={254}
-          />
-        </div>
-      </div>
-
-      {/* Commodity and Quantity */}
-
-      <div className="grid gap-6 md:grid-cols-2">
-        <div>
-          <label htmlFor="product" className={labelClass}>
-            Select Commodity *
-          </label>
+        <label className="text-sm font-semibold text-primary sm:col-span-2">
+          Business Enquiry Type
 
           <select
-            id="product"
-            name="product"
-            defaultValue={initialProduct}
+            name="type"
+            defaultValue={initialType}
             className={inputClass}
             required
           >
-            <option value="" disabled>
-              Select commodity
+            <option value="domestic">
+              Domestic Business
             </option>
 
+            <option value="international">
+              International Business
+            </option>
+          </select>
+        </label>
+
+        {/* Full Name */}
+
+        <label className="text-sm font-semibold text-primary">
+          Full Name *
+
+          <input
+            name="name"
+            placeholder="Enter your name"
+            autoComplete="name"
+            minLength={2}
+            maxLength={100}
+            required
+            className={inputClass}
+          />
+        </label>
+
+        {/* Company Name */}
+
+        <label className="text-sm font-semibold text-primary">
+          Company Name *
+
+          <input
+            name="company"
+            placeholder="Enter company name"
+            autoComplete="organization"
+            minLength={2}
+            maxLength={150}
+            required
+            className={inputClass}
+          />
+        </label>
+
+        {/* Mobile Number */}
+
+        <label className="text-sm font-semibold text-primary">
+          Mobile Number *
+
+          <input
+            name="phone"
+            type="tel"
+            placeholder="+91 XXXXX XXXXX"
+            autoComplete="tel"
+            maxLength={20}
+            required
+            className={inputClass}
+          />
+        </label>
+
+        {/* Email Address */}
+
+        <label className="text-sm font-semibold text-primary">
+          Email Address
+
+          <input
+            name="email"
+            type="email"
+            placeholder="name@company.com"
+            autoComplete="email"
+            maxLength={254}
+            className={inputClass}
+          />
+        </label>
+
+        {/* Commodity Selection */}
+
+        <label className="text-sm font-semibold text-primary">
+          Select Commodity *
+
+          <select
+            name="product"
+            defaultValue={initialProduct}
+            required
+            className={inputClass}
+          >
+            <option value="">Select commodity</option>
+
             {products.map((product) => (
-              <option
-                key={product.id}
-                value={product.id}
-              >
+              <option key={product.id} value={product.id}>
                 {product.name}
               </option>
             ))}
 
-            <option value="other">
-              Other Commodity
-            </option>
+            <option value="other">Other</option>
           </select>
-        </div>
+        </label>
 
-        <div>
-          <label htmlFor="quantity" className={labelClass}>
-            Required Quantity (MT) *
-          </label>
+        {/* Quantity */}
+
+        <label className="text-sm font-semibold text-primary">
+          Required Quantity (MT) *
 
           <input
-            id="quantity"
-            type="number"
             name="quantity"
+            type="number"
             min="0.01"
             step="any"
-            placeholder="Enter quantity in MT"
-            className={inputClass}
+            placeholder="e.g. 100"
             required
+            className={inputClass}
           />
-        </div>
-      </div>
+        </label>
 
-      {/* Delivery Location */}
+        {/* Delivery Location */}
 
-      <div>
-        <label htmlFor="location" className={labelClass}>
+        <label className="text-sm font-semibold text-primary sm:col-span-2">
           Delivery Location *
+
+          <input
+            name="location"
+            placeholder="City, State, Country"
+            minLength={2}
+            maxLength={200}
+            required
+            className={inputClass}
+          />
         </label>
 
-        <input
-          id="location"
-          type="text"
-          name="location"
-          placeholder="City, State or Country"
-          className={inputClass}
-          minLength={2}
-          maxLength={200}
-          required
-        />
-      </div>
+        {/* Additional Requirements */}
 
-      {/* Additional Requirements */}
-
-      <div>
-        <label
-          htmlFor="requirements"
-          className={labelClass}
-        >
+        <label className="text-sm font-semibold text-primary sm:col-span-2">
           Additional Requirements
+
+          <textarea
+            name="requirements"
+            rows={4}
+            maxLength={2000}
+            placeholder="Quality specifications, delivery schedule and other requirements..."
+            className={inputClass}
+          />
         </label>
 
-        <textarea
-          id="requirements"
-          name="requirements"
-          rows={4}
-          maxLength={2000}
-          placeholder="Mention quality, delivery schedule or other requirements..."
-          className={inputClass}
-        />
       </div>
 
       {/* Submit Button */}
@@ -300,20 +270,20 @@ export default function EnquiryForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="flex w-full items-center justify-center gap-3 rounded-lg bg-primary px-6 py-4 font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-8 flex w-full items-center justify-center gap-3 rounded-lg bg-primary px-6 py-4 font-bold text-white transition-colors hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? (
           <>
+            Submitting Enquiry...
             <Loader2
-              size={20}
+              size={19}
               className="animate-spin"
             />
-            Submitting Enquiry...
           </>
         ) : (
           <>
             Submit Business Enquiry
-            <Send size={20} />
+            <Send size={19} />
           </>
         )}
       </button>
@@ -323,7 +293,7 @@ export default function EnquiryForm({
       {message && (
         <div
           role="status"
-          className={`flex items-start gap-3 rounded-lg border p-4 text-sm ${
+          className={`mt-5 flex items-start gap-3 rounded-lg border p-4 text-sm ${
             isError
               ? "border-red-200 bg-red-50 text-red-700"
               : "border-green-200 bg-green-50 text-green-700"
@@ -345,10 +315,10 @@ export default function EnquiryForm({
         </div>
       )}
 
-      <p className="text-center text-xs text-muted">
-        Please provide accurate business and contact
-        details.
+      <p className="mt-4 text-center text-xs text-muted">
+        Please provide accurate business and contact details.
       </p>
+
     </form>
   );
 }

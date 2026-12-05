@@ -1,7 +1,9 @@
+
 import { NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Enquiry from "@/models/Enquiry";
 import { enquirySchema } from "@/validation/enquiry";
+import { sendEnquiryEmail } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 
@@ -41,6 +43,18 @@ export async function POST(request: Request) {
       status: "new",
     });
 
+    // Send email after saving enquiry
+    try {
+      await sendEnquiryEmail(validation.data);
+    } catch (emailError) {
+      console.error(
+        "Email notification failed:",
+        emailError instanceof Error
+          ? emailError.message
+          : "Unknown email error"
+      );
+    }
+
     return NextResponse.json(
       {
         success: true,
@@ -49,8 +63,8 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch {
-    console.error("Enquiry submission failed");
+  } catch (error) {
+    console.error("Enquiry submission failed:", error);
 
     return NextResponse.json(
       {

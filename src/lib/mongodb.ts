@@ -42,11 +42,14 @@ export default async function connectDB() {
     console.log("MongoDB connected successfully");
 
     return cached.conn;
-  } catch (error) {
-    cached.promise = null;
+  }catch (error) {
+  cached.promise = null;
 
-    console.error("MongoDB connection failed");
+  console.error(
+    "MongoDB connection failed:",
+    error instanceof Error ? error.message : error
+  );
 
-    throw error;
-  }
+  throw error;
+}
 }
