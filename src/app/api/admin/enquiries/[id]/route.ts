@@ -11,7 +11,7 @@ const allowedStatuses = [
   "contacted",
   "negotiation",
   "completed",
-  "rejected",
+  "rejected", 
 ];
 
 export async function PATCH(
@@ -92,3 +92,71 @@ export async function PATCH(
     );
   }
 }
+
+export async function DELETE(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    // Check admin authentication
+    const session = await getSession();
+
+    if (!session) {
+      return NextResponse.json(
+        { success: false, message: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    // Validate request origin
+    if (
+      request.headers.get("origin") !==
+      new URL(request.url).origin
+    ) {
+      return NextResponse.json(
+        { success: false, message: "Invalid origin" },
+        { status: 403 }
+      );
+    }
+
+    // Get enquiry ID
+    const { id } = await params;
+
+    if (!mongoose.isObjectIdOrHexString(id)) {
+      return NextResponse.json(
+        { success: false, message: "Invalid enquiry ID" },
+        { status: 400 }
+      );
+    }
+
+    // Connect MongoDB
+    await connectDB();
+
+    // Permanently delete enquiry
+    const enquiry = await Enquiry.findByIdAndDelete(id);
+
+    if (!enquiry) {
+      return NextResponse.json(
+        { success: false, message: "Enquiry not found" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "Enquiry deleted successfully",
+    });
+
+  } catch (error) {
+    console.error("Enquiry deletion failed:", error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Failed to delete enquiry",
+      },
+      { status: 500 }
+    );
+  }
+}
+

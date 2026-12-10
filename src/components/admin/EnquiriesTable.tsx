@@ -4,6 +4,7 @@ import StatusSelect from "./StatusSelect";
 import { useState } from "react";
 import EnquiryDetails from "./EnquiryDetails";
 import ExportButtons from "./ExportButtons";
+import DeleteEnquiry from "./DeleteEnquiry";
 import {
   Search,
   Phone,
@@ -220,9 +221,19 @@ export default function EnquiriesTable({
                 <td className="max-w-xs whitespace-normal px-6 py-4">
                   {item.requirements || "-"}
                 </td>
-                <td className="px-6 py-4">
-                    <EnquiryDetails enquiry={item} />
-                </td>
+                
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2">
+
+                          <EnquiryDetails enquiry={item} />
+
+                          <DeleteEnquiry
+                            id={item._id}
+                            name={item.name}
+                          />
+
+                        </div>
+                      </td>
               </tr>
             ))}
           </tbody>
