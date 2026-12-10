@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Ganpati Trader",
+  name: "Ganpati Traders",
 
   tagline: "Rooted in Agriculture. Driven by Trust.",
 
@@ -32,8 +32,7 @@ export const siteConfig = {
 
   registration: {
     gstRegistered: true,
-    gstin: "",
-
+    gstin: "08AUHPG1499E1ZK",
     udyamRegistered: true,
     udyamNumber: "",
 

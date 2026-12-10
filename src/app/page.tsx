@@ -6,6 +6,7 @@ import Infrastructure from "@/components/sections/infrastructure";
 import Partners from "@/components/sections/partners";
 import GlobalTrade from "@/components/sections/GlobalTrade";
 import Contact from "@/components/sections/Contact";
+import BusinessSchema from "@/components/seo/BusinessSchema";
 
 export default function Home() {
   return (

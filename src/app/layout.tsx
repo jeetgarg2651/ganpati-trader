@@ -20,31 +20,39 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ganpati-trader.vercel.app"),
+
   title: {
     default:
-      "Ganpati Trader | Agricultural Commodity Supplier in Rajasthan",
-    template: "%s | Ganpati Trader",
+      "Ganpati Traders | Agricultural Commodity Supplier in Rajasthan",
+    template: "%s | Ganpati Traders",
   },
 
   description:
-    "Ganpati Trader is a trusted agricultural commodity trader based in Aklera, Jhalawar, Rajasthan. Bulk supplier of mustard, wheat, maize, soybean, coriander and chana across India.",
+    "Ganpati Traders is a GST and Udyam registered agricultural commodity trader in Aklera, Jhalawar, Rajasthan. We supply soybean, mustard seeds, wheat, maize, coriander and chana in bulk to oil mills, processing plants and wholesale buyers across India.",
 
   applicationName: siteConfig.name,
 
   keywords: [
-    "Ganpati Trader",
-    "Agricultural Commodity Trader",
-    "Agricultural Commodity Supplier",
-    "Mustard Supplier",
-    "Wheat Supplier",
-    "Maize Supplier",
-    "Soybean Supplier",
-    "Coriander Supplier",
-    "Chana Supplier",
-    "Grain Trader Rajasthan",
-    "Aklera Mandi",
-    "Jhalawar Agriculture Trader",
-    "Bulk Commodity Supplier India",
+    "Ganpati Traders",
+    "Soybean supplier in Rajasthan",
+    "Bulk soybean supplier",
+    "Mustard seeds supplier in Rajasthan",
+    "Bulk mustard seeds supplier",
+    "Soybean wholesale trader",
+    "Mustard supplier for oil mills",
+    "Soybean supplier for processing plants",
+    "Agricultural commodity supplier India",
+    "Grain trader Rajasthan",
+    "Soybean trader Jhalawar",
+    "Mustard trader Aklera",
+    "Bulk wheat supplier",
+    "Coriander wholesale supplier",
+    "Hadoti mustard supplier",
+    "Hadoti soybean supplier",
+    "Hadoti maize supplier",
+    "Bulk chana supplier",
+    "Bulk maize supplier Rajasthan",
   ],
 
   authors: [
@@ -68,7 +76,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "Ganpati Trader | Agricultural Commodity Supplier",
+      "Ganpati Traders | Bulk Agricultural Commodity Supplier",
 
     description:
       "Connecting Indian farmers and agricultural markets with industrial buyers through reliable bulk commodity supply.",
@@ -80,7 +88,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary",
-    title: "Ganpati Trader",
+    title: "Ganpati Traders",
     description: siteConfig.description,
   },
 };

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Products from "@/components/sections/products";
 
 export const metadata: Metadata = {
-  title: "Our Products",
+  title: "Bulk Agricultural Commodity Supplier in Rajasthan",
   description:
-    "Explore Mustard, Wheat, Maize, Soybean, Coriander and Chana available for bulk supply from Ganpati Trader.",
+    "Ganpati Traders supplies Mustard, Wheat, Maize, Soybean, Coriander and Chana in bulk from Hadoti, Rajasthan, to oil mills, processing plants and wholesale buyers across India.",
 };
 
 export default function ProductsPage() {

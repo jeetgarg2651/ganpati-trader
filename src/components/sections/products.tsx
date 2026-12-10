@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -51,12 +52,16 @@ export default function Products() {
               className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
             >
 
-              {/* Product Image */}
-              <div className="relative h-64 overflow-hidden">
+              {/* Clickable Product Image */}
+              <Link
+                href={`/products/${product.id}`}
+                aria-label={`View ${product.name} bulk supply details`}
+                className="relative block h-64 overflow-hidden"
+              >
 
                 <Image
                   src={product.image}
-                  alt={product.name}
+                  alt={`${product.name} agricultural commodity`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -70,15 +75,21 @@ export default function Products() {
                   {product.category}
                 </span>
 
-              </div>
+              </Link>
 
               {/* Product Information */}
               <div className="flex flex-1 flex-col p-7">
 
                 <div className="flex items-center justify-between gap-3">
 
+                  {/* Clickable Product Name */}
                   <h3 className="font-heading text-2xl font-bold text-primary">
-                    {product.name}
+                    <Link
+                      href={`/products/${product.id}`}
+                      className="transition-colors hover:text-gold"
+                    >
+                      {product.name}
+                    </Link>
                   </h3>
 
                   <span className="text-sm font-medium text-muted">
@@ -105,17 +116,28 @@ export default function Products() {
 
                 </div>
 
-                {/* Enquiry Button */}
-                <Link
-                  href={`/contact?product=${product.id}`}
-                  className="mt-6 flex items-center justify-between border-t border-border pt-5 font-bold text-primary transition-colors hover:text-gold"
-                >
-                  Enquire Now
-                  <ArrowUpRight
-                    size={21}
-                    className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                  />
-                </Link>
+                {/* Product Action Buttons */}
+                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-5">
+
+                  {/* View Details */}
+                  <Link
+                    href={`/products/${product.id}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary px-3 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white"
+                  >
+                    View Details
+                    <ArrowRight size={16} />
+                  </Link>
+
+                  {/* Enquire Now */}
+                  <Link
+                    href={`/contact?product=${product.id}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-light"
+                  >
+                    Enquire Now
+                    <ArrowUpRight size={16} />
+                  </Link>
+
+                </div>
 
               </div>
 
