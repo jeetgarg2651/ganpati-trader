@@ -1,11 +1,13 @@
+
 "use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Wheat, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 import Container from "@/components/ui/Container";
-import { siteConfig } from "@/config/site";
+import Logo from "@/components/ui/logo";
 import { navigation } from "@/config/Navigation";
 import { cn } from "@/lib/utils";
 
@@ -18,25 +20,14 @@ export default function Navbar() {
 
       <Container className="flex h-20 items-center justify-between gap-6">
 
-        {/* Brand Logo */}
+        {/* Custom GT Brand Logo */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center"
           onClick={() => setIsOpen(false)}
+          aria-label="Ganpati Trader Home"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary">
-            <Wheat className="text-gold" size={26} />
-          </div>
-
-          <div>
-            <h2 className="text-lg font-extrabold uppercase leading-tight text-primary">
-              {siteConfig.name}
-            </h2>
-
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-muted">
-              AGRO COMMODITIES
-            </p>
-          </div>
+          <Logo variant="light" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -98,6 +89,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
+                aria-current={pathname === item.href ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-4 py-3 text-sm font-medium",
                   pathname === item.href

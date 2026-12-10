@@ -9,28 +9,37 @@ export const siteConfig = {
   established: "",
 
   contact: {
-    phone: "",
-    whatsapp: "",
-    email: "",
+    phone: "+91 6378214770",
+    alternatePhone: "7878793710",
+    whatsapp: "916378214770",
+    email: "traderganpati255@gmail.com",
     salesEmail: "",
     exportEmail: "",
+    businessHours: "9 AM - 7 PM",
   },
 
   address: {
-    office: "",
+    office: "56, Lakh Colony",
     mandi: "",
-    city: "",
-    state: "",
-    pincode: "",
+    city: "Aklera",
+    district: "Jhalawar",
+    state: "Rajasthan",
+    pincode: "326033",
     country: "India",
-    googleMapsUrl: "",
+    googleMapsUrl:
+      "https://www.google.com/maps/place/Ganpati+trader/data=!4m2!3m1!1s0x397ad10049ee9f61:0x4ee71e7da349f831",
   },
 
   registration: {
     gstRegistered: true,
     gstin: "",
+
+    udyamRegistered: true,
+    udyamNumber: "",
+
     iec: "",
     apeda: "",
+    iopepc: "",
   },
 
   social: {
