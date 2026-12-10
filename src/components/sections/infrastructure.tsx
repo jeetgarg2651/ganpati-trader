@@ -23,7 +23,7 @@ const infrastructure = [
     id: "logistics",
     icon: Truck,
     title: "Transportation & Logistics",
-    image: "/images/infrastructure/logistics.jpg",
+    image: "/images/infrastructure/Logistics.jpg",
     description:
       "Coordinating transportation and logistics for efficient movement of agricultural commodities across India.",
   },
